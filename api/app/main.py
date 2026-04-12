@@ -1,0 +1,52 @@
+# =============================================================
+#           App factory i uključivanje routera
+# =============================================================
+#
+# ulazna točka aplikacije, gdje se kreira FastAPI instanca i uključuju svi routeri
+
+
+import logging
+
+from fastapi import FastAPI
+
+from app.core.config import settings
+from app.core.errors import AppError, app_error_handler
+from app.core.logging import setup_logging
+from app.routers.health import router as health_router
+
+logger = logging.getLogger(__name__)
+
+
+def create_app() -> FastAPI:
+
+    # 1.
+    setup_logging()  # Postavi globalnu konfiguraciju logiranja
+
+    # 2.
+    app = FastAPI(
+        title="Movies API",
+        version="1.0.0",
+        description="A FastAPI application with SQLAlchemy and async support",
+        docs_url=(
+            "/docs" if settings.ENV == "dev" else None
+        ),  # Sakrij Swagger UI u produkciji
+        redoc_url=None,
+    )
+
+    # 3.
+    app.add_exception_handler(
+        AppError, app_error_handler
+    )  # Registriraj globalni handler za AppError
+
+    # 4.
+    app.include_router(
+        router=health_router,
+        prefix="/health",
+        tags=["Health"],  # Ovo je za Swagger UI organizaciju
+    )
+
+    logger.info("Aplikacija kreirana (env=%s)", settings.ENV)
+    return app
+
+
+app = create_app()  # Kreiraj globalnu FastAPI instancu
