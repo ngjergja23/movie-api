@@ -12,16 +12,19 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
 
-    DATABASE_URL: str = "postgresql+asyncpg://pl_user:pl_pass@localhost:5432/pl_reg"
-
     ENV: str = "dev"
 
+    DATABASE_URL: str = (
+        "postgresql+asyncpg://movies_user:movies_pass@localhost:5432/movies_db"
+    )
+
     model_config = {
-        "env_file": ".env",  # ako ne nađemo varijable u sustavu, tražimo ih u .env file
+        "env_file": "../.env",  # ako ne nađemo varijable u sustavu, tražimo ih u .env
         "env_file_encoding": "utf-8",
+        "extra": "ignore",
     }
 
 
-settings = (
-    Settings()
-)  # instanca klase Settings, koristi se u ostatku aplikacije (npr. settings.ENV)
+# instanca klase Settings, koristi se u ostatku aplikacije (npr. settings.ENV)
+settings = Settings()
+print(f"DEBUG: Spajam se na: {settings.DATABASE_URL}")
