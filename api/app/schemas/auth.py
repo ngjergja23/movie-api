@@ -32,6 +32,6 @@ class UserResponse(BaseModel):
     id: int
     email: str
     role: str
-    # is_active: bool
+    is_active: bool
 
     model_config = {"from_attributes": True}

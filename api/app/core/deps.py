@@ -28,6 +28,7 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             yield session
             await session.commit()
         except Exception:
+            # print(f"SQLAlchemy Error: {e}")
             await session.rollback()
             raise
 
