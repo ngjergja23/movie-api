@@ -12,7 +12,9 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.core.errors import AppError, app_error_handler
 from app.core.logging import setup_logging
+from app.routers.auth import router as auth_router
 from app.routers.health import router as health_router
+from app.routers.movies import router as movies_router
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +46,8 @@ def create_app() -> FastAPI:
         prefix="/health",
         tags=["Health"],  # Ovo je za Swagger UI organizaciju
     )
+    app.include_router(movies_router, prefix="/movies", tags=["Movies"])
+    app.include_router(auth_router, prefix="/auth", tags=["Authentication"])
 
     logger.info("Aplikacija kreirana (env=%s)", settings.ENV)
     return app

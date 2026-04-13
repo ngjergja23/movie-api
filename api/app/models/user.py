@@ -44,6 +44,7 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[str] = mapped_column(String(30), default="user", nullable=False)
+    is_active: Mapped[bool] = mapped_column(default=True)
 
     # relacije
     watchlist_items: Mapped[list[Watchlist]] = relationship(back_populates="user")
