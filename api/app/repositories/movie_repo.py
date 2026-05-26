@@ -15,3 +15,10 @@ async def get_by_id(db: AsyncSession, movie_id: int):
     """Dohvaća jedan zapis po ID-u."""
     result = await db.execute(select(Movie).where(Movie.id == movie_id))
     return result.scalar_one_or_none()
+
+
+async def create(db: AsyncSession, movie: Movie) -> Movie:
+    """Dodaje novi zapis u bazu."""
+    db.add(movie)
+    await db.flush()
+    return movie

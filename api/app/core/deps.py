@@ -2,7 +2,9 @@
 #           Zajedničke FastAPI dependencije
 # =============================================================
 #
-# posuđivanje baze
+# posuđivanje baze get_db()
+# i trenutnog korisnika get_current_user() iz bearer tokena
+# i provjera uloge requires_role()
 
 
 from typing import AsyncGenerator
