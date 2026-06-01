@@ -134,6 +134,7 @@ async function spremi(): Promise<void> {
   gap: 1.5rem;
   max-width: 520px;
   margin: 0 auto;
+  padding: 2rem;
 }
 
 .forma {

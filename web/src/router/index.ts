@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth'
 import PrijavaView from '@/views/PrijavaView.vue'
 import NepoznatoView from '@/views/NepoznatoView.vue'
 import AdminFilmoviView from '@/views/admin/AdminFilmoviView.vue'
+import AdminKorisniciView from '@/views/admin/AdminKorisniciView.vue'
 import FilmFormaView from '@/views/admin/FilmFormaView.vue'
 import KorisnikKatalogView from '@/views/korisnik/KorisnikKatalogView.vue'
 import KorisnikWatchlistView from '@/views/korisnik/KorisnikWatchlistView.vue'
@@ -41,6 +42,7 @@ const router = createRouter({
         { path: 'filmovi', component: AdminFilmoviView },
         { path: 'filmovi/novi', component: FilmFormaView },
         { path: 'filmovi/:id/uredi', component: FilmFormaView },
+        { path: 'korisnici', component: AdminKorisniciView },
       ],
     },
     // KORISNIČKA SEKCIJA (katalog, recenzije i watchlist)

@@ -1,6 +1,7 @@
 {
   "scripts": {
     "test": "npm run test --prefix web",
+    "test:run": "npm run test:run --prefix web",
     "test:e2e": "npm run test:e2e --prefix web",
     "test:e2e:ui": "npm run test:e2e:ui --prefix web",
     "dev": "npm run dev --prefix web"
