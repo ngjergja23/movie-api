@@ -2,6 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.movie import Movie
+from app.schemas.movie import MovieUpdate
 
 
 async def get_all(db: AsyncSession, limit: int, offset: int):
@@ -22,3 +23,29 @@ async def create(db: AsyncSession, movie: Movie) -> Movie:
     db.add(movie)
     await db.flush()
     return movie
+
+
+async def update(db: AsyncSession, movie_id: int, schema: MovieUpdate) -> Movie | None:
+    """Ažurira postojeći zapis u bazi."""
+    movie = await get_by_id(db, movie_id)
+
+    if not movie:
+        return None
+    # samo azuriraj polja koja su poslana u zahtjevu (koja nisu None)
+    for field, value in schema.model_dump(exclude_none=True).items():
+        setattr(movie, field, value)
+
+    await db.flush()
+    return movie
+
+
+async def delete(db: AsyncSession, movie_id: int) -> bool:
+    """Briše zapis iz baze po ID-u."""
+    movie = await get_by_id(db, movie_id)
+
+    if not movie:
+        return False
+
+    await db.delete(movie)
+    await db.flush()
+    return True

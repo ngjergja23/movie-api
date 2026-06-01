@@ -8,6 +8,7 @@
 import logging
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.core.errors import AppError, app_error_handler
@@ -35,6 +36,15 @@ def create_app() -> FastAPI:
             "/docs" if settings.ENV == "dev" else None
         ),  # Sakrij Swagger UI u produkciji
         redoc_url=None,
+    )
+
+    # prije rutera CORS middleware
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins_list,
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
 
     # 3.
