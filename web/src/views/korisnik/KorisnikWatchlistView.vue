@@ -45,18 +45,36 @@
               </span>
             </td>
             <td>
-              <Gumb
-                vrsta="sekundarni"
-                :ucitava="azuriranjePending.has(stavka.movie_id)"
-                @click="promijeniStatus(stavka)"
-              >
-                {{ stavka.status === 'watched' ? 'Označi za gledanje' : 'Označi pogledano' }}
-              </Gumb>
+              <div class="akcije-grupa">
+                <Gumb
+                  vrsta="sekundarni"
+                  velicina="mali"
+                  :ucitava="azuriranjePending.has(stavka.movie_id)"
+                  @click="promijeniStatus(stavka)"
+                >
+                  {{ stavka.status === 'watched' ? 'Za gledanje' : 'Pogledano' }}
+                </Gumb>
+                <Gumb
+                  v-if="stavka.status === 'watched'"
+                  velicina="mali"
+                  @click="otvoriReviewModal(stavka)"
+                >
+                  + Review
+                </Gumb>
+              </div>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
+
+    <ReviewModal
+      :show="prikaziReviewModal"
+      :film-id="odabraniFilmId"
+      :film-naslov="odabraniFilmNaslov"
+      @cancel="prikaziReviewModal = false"
+      @success="zatoriReviewModalNaUspjeh"
+    />
   </main>
 </template>
 
@@ -64,6 +82,7 @@
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import Gumb from '@/components/Gumb.vue'
+import ReviewModal from '@/components/ReviewModal.vue'
 import { dohvatiWatchlistu, azurirajStatus } from '@/services/watchlist'
 import { useObavijestiStore } from '@/stores/obavijesti'
 import type { WatchlistItem } from '@/types/watchlist'
@@ -76,6 +95,9 @@ const stavke = ref<WatchlistItem[]>([])
 const stanje = ref<Stanje>('ucitavanje')
 const porukaGreske = ref('')
 const azuriranjePending = ref<Set<number>>(new Set())
+const prikaziReviewModal = ref(false)
+const odabraniFilmId = ref(0)
+const odabraniFilmNaslov = ref('')
 
 async function ucitaj(): Promise<void> {
   stanje.value = 'ucitavanje'
@@ -102,6 +124,17 @@ async function promijeniStatus(stavka: WatchlistItem): Promise<void> {
   } finally {
     azuriranjePending.value.delete(stavka.movie_id)
   }
+}
+
+function otvoriReviewModal(stavka: WatchlistItem): void {
+  odabraniFilmId.value = stavka.movie_id
+  odabraniFilmNaslov.value = stavka.movie?.title ?? 'Nepoznat film'
+  prikaziReviewModal.value = true
+}
+
+function zatoriReviewModalNaUspjeh(): void {
+  prikaziReviewModal.value = false
+  ucitaj()
 }
 
 onMounted(ucitaj)
@@ -164,5 +197,11 @@ onMounted(ucitaj)
   background: #1a2a3d;
   color: #56a0d3;
   border: 1px solid #2e4e7d;
+}
+
+.akcije-grupa {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 </style>
